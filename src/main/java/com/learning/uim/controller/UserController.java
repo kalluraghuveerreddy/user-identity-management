@@ -2,7 +2,6 @@ package com.learning.uim.controller;
 
 import com.learning.uim.dto.UserRequest;
 import com.learning.uim.dto.UserResponse;
-import com.learning.uim.entity.UserAccount;
 import com.learning.uim.service.UserAccountService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
