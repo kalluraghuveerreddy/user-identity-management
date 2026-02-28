@@ -2,7 +2,8 @@ package com.learning.uim.controller;
 
 import com.learning.uim.dto.UserRequest;
 import com.learning.uim.dto.UserResponse;
-import com.learning.uim.entity.UserAccount;
+import com.learning.uim.security.entity.UserInfo;
+import com.learning.uim.security.service.UserInfoService;
 import com.learning.uim.service.UserAccountService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,6 +18,7 @@ import java.util.List;
 public class UserController {
 
     private final UserAccountService userAccountService;
+    private final UserInfoService userInfoService;
 
     @PostMapping("/account")
     public ResponseEntity<Long> addAccount(@RequestBody UserRequest userRequest) {
@@ -27,5 +29,10 @@ public class UserController {
     public ResponseEntity<List<UserResponse>> getAccounts() {
         List<UserResponse> accounts = userAccountService.getAccounts();
         return ResponseEntity.ok(accounts);
+    }
+    @PostMapping("/user/register")
+    public ResponseEntity<String> registerUser(@RequestBody UserInfo userInfo) {
+        userInfoService.registerUser(userInfo);
+        return ResponseEntity.status(HttpStatus.CREATED).body("User registered successfully");
     }
 }
