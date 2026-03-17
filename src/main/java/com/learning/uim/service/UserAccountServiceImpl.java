@@ -3,6 +3,7 @@ package com.learning.uim.service;
 import com.learning.uim.dto.UserRequest;
 import com.learning.uim.dto.UserResponse;
 import com.learning.uim.entity.UserAccount;
+import com.learning.uim.exception.UserNotFoundException;
 import com.learning.uim.repository.UserAccountRepository;
 import com.learning.uim.transformer.UserAccountTransformer;
 import jakarta.persistence.EntityNotFoundException;
@@ -28,7 +29,7 @@ public class UserAccountServiceImpl implements UserAccountService {
     @Override
     public UserResponse getAccount(Long id) {
         UserAccount userAccount = userAccountRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("User not found"));
+                .orElseThrow(() -> new UserNotFoundException("User not found"));
         return UserAccountTransformer.toUserResponse(userAccount);
     }
 
