@@ -12,4 +12,6 @@ public interface UserAccountService {
     UserResponse getAccount(String name);
     List<UserResponse> getAccounts();
 
+    void deleteAccount(Long id);
+
 }

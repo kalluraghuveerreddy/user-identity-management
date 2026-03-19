@@ -1,0 +1,24 @@
+<configuration>
+    <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d %level %logger -%msg - %n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="file" class="ch.qos.logback.core.FileAppender">
+        <file>logs/useridentity.log</file>
+        <append>true</append>
+        <encoder>
+            <pattern>%d %level %logger - %msg %n</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="com.learning.uim.controller.UserController" level="DEBUG" additivity="false">
+        <appender-ref ref="file"/>
+    </logger>
+
+    <root level="INFO">
+        <appender-ref ref="console"/>
+    </root>
+
+</configuration>
